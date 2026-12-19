@@ -2,6 +2,7 @@
   "name": "workstream",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Project and issue management, built with AxiomJS.",
   "engines": {

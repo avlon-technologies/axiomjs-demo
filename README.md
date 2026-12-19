@@ -97,3 +97,7 @@ Copy the resulting file to `vendor/` and run `npm install ./vendor/axiomjs-0.1.0
 - Data belongs to one browser profile. There are no accounts and no synchronization.
 - A second open tab does not update by itself. It shows changes after a reload.
 - Dragging uses native drag and drop, which most touch browsers do not offer. The arrow buttons on each card do the same.
+
+## License
+
+[MIT](LICENSE). The included AxiomJS package is MIT licensed as well. The Schibsted Grotesk font, installed from npm, uses the SIL Open Font License.
