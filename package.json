@@ -1,0 +1,32 @@
+{
+  "name": "workstream",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Project and issue management, built with AxiomJS.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --port 5181 --strictPort",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "screenshots": "playwright test --config playwright.screenshots.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "axiomjs": "file:vendor/axiomjs-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
