@@ -78,7 +78,7 @@ export const IssuePanel = component<{ id: string }>(function IssuePanel(props) {
         ${dueMark(issue)}
       </span>
       <span>Project</span>
-      <a href="/projects/${issue.projectId}">${projectOf(issue.projectId)?.name}</a>
+      <a href=${router.href(`/projects/${issue.projectId}`)}>${projectOf(issue.projectId)?.name}</a>
       <span>Labels</span>
       <span>${labelList(issue.labels) ?? html`<span class="muted">None</span>`}</span>
     </div>

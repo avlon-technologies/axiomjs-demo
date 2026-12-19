@@ -11,11 +11,13 @@
   "scripts": {
     "dev": "vite --port 5180 --strictPort",
     "build": "npm run typecheck && vite build",
+    "build:pages": "npm run typecheck && vite build --base=/axiomjs-demo/ --outDir dist-pages && node -e \"fs.copyFileSync('dist-pages/index.html', 'dist-pages/404.html')\"",
     "preview": "vite preview --port 5181 --strictPort",
     "typecheck": "tsc -p tsconfig.json",
     "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:pages": "playwright test --config playwright.pages.config.ts",
     "screenshots": "playwright test --config playwright.screenshots.config.ts"
   },
   "dependencies": {
@@ -29,5 +31,6 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
-  }
+  },
+  "homepage": "https://avlon-technologies.github.io/axiomjs-demo/"
 }

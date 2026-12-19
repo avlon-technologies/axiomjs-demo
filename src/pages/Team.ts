@@ -3,6 +3,7 @@ import { IssueTable } from "../components/IssueTable";
 import { avatar, icon, loadMeter, ring } from "../components/marks";
 import { Stream } from "../components/Stream";
 import { sortIssues } from "../domain/queries";
+import { router } from "../router";
 import { preferences, ui, workloads, workspace } from "../state/app";
 import { empty, missing, pageHead, useTitle } from "./page";
 
@@ -16,7 +17,7 @@ export const Team = component(function Team() {
         <tbody>
           ${each(workloads.value, (workload) => workload.member.id, ({ member, open, done, overdue, percent }) => html`
             <tr>
-              <td><span class="person large">${avatar(member)}<span><a href="/team/${member.id}">${member.name}</a><span class="meta">${member.role}</span></span></span></td>
+              <td><span class="person large">${avatar(member)}<span><a href=${router.href(`/team/${member.id}`)}>${member.name}</a><span class="meta">${member.role}</span></span></span></td>
               <td>${loadMeter(open, member.capacity)}</td>
               <td class="extra number">${overdue ? html`<span class="late">${icon("alert")}${overdue}</span>` : 0}</td>
               <td class="extra number">${done}</td>
@@ -41,7 +42,7 @@ export const MemberDetail = component<RouteProps<"/team/:id">>(function MemberDe
       const { member, open, done, overdue, percent, load } = workload;
       const projects = workspace.projects.filter((project) => project.memberIds.includes(member.id));
       return html`
-        <nav class="neighbors" aria-label="Team"><a class="button quiet" href="/team">${icon("left")}Whole team</a></nav>
+        <nav class="neighbors" aria-label="Team"><a class="button quiet" href=${router.href("/team")}>${icon("left")}Whole team</a></nav>
         ${pageHead(member.name, html`${member.role} · <a href="mailto:${member.email}">${member.email}</a>`, html`
           <button class="button" @click=${() => ui.open({ kind: "member", id: member.id })}>${icon("edit")}Edit</button>
         `)}
@@ -55,7 +56,7 @@ export const MemberDetail = component<RouteProps<"/team/:id">>(function MemberDe
             <p class="figure">${load}%</p>
             ${loadMeter(open, member.capacity)}
             <h3>Projects</h3>
-            <ul class="people">${each(projects, (project) => project.id, (project) => html`<li><a href="/projects/${project.id}"><span class="key">${project.key}</span> ${project.name}</a></li>`)}</ul>
+            <ul class="people">${each(projects, (project) => project.id, (project) => html`<li><a href=${router.href(`/projects/${project.id}`)}><span class="key">${project.key}</span> ${project.name}</a></li>`)}</ul>
             ${when(!projects.length, () => html`<p class="muted">Not on a project yet.</p>`)}
           </section>
         </div>
@@ -63,6 +64,6 @@ export const MemberDetail = component<RouteProps<"/team/:id">>(function MemberDe
         ${workload.total ? IssueTable({ issues: issues.value, label: `Issues of ${member.name}` }) : empty("Nothing assigned", `${member.name} has no issues yet.`)}
       `;
     },
-    () => missing("Team member not found", "Check the address, or choose someone from the team.", html`<a class="button" href="/team">Whole team</a>`),
+    () => missing("Team member not found", "Check the address, or choose someone from the team.", html`<a class="button" href=${router.href("/team")}>Whole team</a>`),
   );
 });

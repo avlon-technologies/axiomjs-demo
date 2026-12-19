@@ -1,6 +1,7 @@
 import { component, each, html } from "axiomjs";
 import { NO_FILTERS, type Filters, type Progress } from "../domain/queries";
 import { STATUSES } from "../domain/types";
+import { router } from "../router";
 import { preferences } from "../state/app";
 
 /** Replaces the filters just before a link opens the issue list. */
@@ -46,7 +47,7 @@ export const Stream = component<{ progress: Progress }>(function Stream(props) {
         <ul class="stream-stages">
           ${each(STATUSES, (status) => status.id, (status) => html`
             <li>
-              <a href="/issues" data-status=${status.id} @click=${filterTo({ status: status.id })}>
+              <a href=${router.href("/issues")} data-status=${status.id} @click=${filterTo({ status: status.id })}>
                 <strong>${props.progress.counts[status.id]}</strong> <span>${status.label}</span>
               </a>
             </li>

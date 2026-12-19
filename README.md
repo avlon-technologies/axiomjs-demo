@@ -2,6 +2,8 @@
 
 A project and issue management application built with [AxiomJS](https://github.com/avlon-technologies/axiomjs). It runs entirely in the browser and keeps its data in local storage.
 
+**[Open the online demo](https://avlon-technologies.github.io/axiomjs-demo/)**. Nothing to install, and everything you change stays in your own browser.
+
 It also serves as an evaluation of the framework. See [AXIOMJS-FEEDBACK.md](AXIOMJS-FEEDBACK.md) for the findings.
 
 ![Dashboard with work by status, project completion, workloads and priorities](docs/screenshots/dashboard.png)
@@ -47,16 +49,24 @@ Status is shown by a four-segment gauge, priority by the shape of its icon, and 
 | --- | --- |
 | `npm run dev` | Start the development server on port 5180 |
 | `npm run build` | Check types and build into `dist/` |
+| `npm run build:pages` | Build the online demo into `dist-pages/`, for the path `/axiomjs-demo/` |
 | `npm run preview` | Serve the build on port 5181 |
 | `npm run typecheck` | Check types only |
 | `npm run test:unit` | Test the domain, repository, stores and commands in Node.js |
 | `npm run test:e2e` | Test the production build in Chromium, Firefox and WebKit |
+| `npm run test:pages` | Test the build for the online demo, after `build:pages` |
 | `npm test` | Run both test suites |
 | `npm run screenshots` | Retake the pictures in this file |
 
 Run `npm run build` before `test:e2e` and `screenshots`, because both use the production build. Before the first run, install the browsers with `npx playwright install chromium firefox webkit`.
 
-To host the build, serve `dist/` and answer unknown paths with `index.html`.
+## Deployment
+
+Every push to `main` runs the tests and then publishes the [online demo](https://avlon-technologies.github.io/axiomjs-demo/) to GitHub Pages. See `.github/workflows/pages.yml`.
+
+GitHub Pages cannot answer unknown paths with `index.html`, so a copy of it serves as `404.html`. Opening a deep link there works, although the server responds with status 404.
+
+To host the app elsewhere, serve `dist/` and answer unknown paths with `index.html`. For a subfolder, build with `npx vite build --base=/your-folder/`.
 
 ## How it is built
 

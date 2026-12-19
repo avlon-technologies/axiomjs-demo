@@ -125,6 +125,7 @@ Templates are ordinary strings to TypeScript. **Measured:** `@clcik=${…}` comp
 - **Structuring an application.** The examples keep one store next to each request function. There is no advice for several stores, a service layer, or passing dependencies for tests.
 - **Immutable types in stores.** `store` returns its state as deeply read-only. Types with mutable arrays then no longer fit functions that expect the original type. Declaring the domain types as `readonly` solved it. The guide should recommend that.
 - **Dialogs.** Every business application needs modal dialogs. `effect(() => dialog.showModal())` with `onCleanup(() => dialog.close())` works and returns focus correctly, because cleanup runs before the elements are removed. The guide does not mention that order.
+- **Hosting in a subfolder.** The guide documents `base` and `router.href`, but not the cost of adding them later. All 19 absolute links in templates had to change for GitHub Pages. A link that is missed leaves the application without any message, because the router treats it as another site's. The guide should recommend `router.href` from the start, or the router could warn during development.
 - **Focus when an item changes lists.** `each` keeps focus within one list. A card that moves to another column is a new element and loses focus. That is reasonable, but it deserves a note beside the promise that entries keep their focus.
 
 ## Developer tools
@@ -157,4 +158,4 @@ These cost time, but the framework was not at fault.
 
 ## Not evaluated
 
-`createHttp`, asynchronous route guards, `form.check`, a base path, lists with thousands of rows, real mobile devices and screen readers. axe-core found no problems on eight page states and the issue form in both themes, but it detects only some accessibility problems.
+`createHttp`, asynchronous route guards, `form.check`, lists with thousands of rows, real mobile devices and screen readers. axe-core found no problems on eight page states and the issue form in both themes, but it detects only some accessibility problems.

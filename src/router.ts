@@ -11,11 +11,13 @@ import { preferences } from "./state/app";
 
 const NotFound = component(function NotFound() {
   useTitle(() => "Page not found");
-  return () => missing("Page not found", "There is nothing at this address.", html`<a class="button" href="/">Go to the start page</a>`);
+  return () => missing("Page not found", "There is nothing at this address.", html`<a class="button" href=${router.href("/")}>Go to the start page</a>`);
 });
 
 /** An open issue is part of the query (`?issue=WS-104`), so it works on every page and can be shared. */
 export const router = createRouter({
+  // "/" unless the build is for a subfolder, as on GitHub Pages.
+  base: import.meta.env.BASE_URL,
   routes: [
     {
       path: "/",

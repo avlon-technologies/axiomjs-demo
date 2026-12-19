@@ -3,6 +3,7 @@ import { avatar, icon, loadMeter, priorityMark, ring, statusMark } from "../comp
 import { filterTo, Stream } from "../components/Stream";
 import { describeAge } from "../domain/dates";
 import { PRIORITIES } from "../domain/types";
+import { router } from "../router";
 import { clock, memberOf, openByPriority, overall, projectSummaries, recentIssues, workloads, workspace } from "../state/app";
 import { empty, pageHead, useTitle } from "./page";
 
@@ -13,7 +14,7 @@ const ProjectCards = component(function ProjectCards() {
         <li>
           ${ring(percent)}
           <div>
-            <h3><a href="/projects/${project.id}">${project.name}</a></h3>
+            <h3><a href=${router.href(`/projects/${project.id}`)}>${project.name}</a></h3>
             <p class="meta"><span class="key">${project.key}</span> ${open} open${overdue ? html` · <span class="late">${icon("alert")}${overdue} overdue</span>` : null}</p>
           </div>
         </li>
@@ -30,7 +31,7 @@ const PriorityChart = component(function PriorityChart() {
       <ul class="bars">
         ${each(PRIORITIES, (priority) => priority.id, ({ id }) => html`
           <li>
-            <a href="/issues" @click=${filterTo({ priority: id })}>${priorityMark(id)}</a>
+            <a href=${router.href("/issues")} @click=${filterTo({ priority: id })}>${priorityMark(id)}</a>
             <span class="bar"><i style="width:${(counts[id] / most) * 100}%"></i><b>${counts[id]}</b></span>
           </li>
         `)}
@@ -43,7 +44,7 @@ const WorkloadChart = component(function WorkloadChart() {
   return () => html`
     <ul class="workloads">
       ${each(workloads.value, (workload) => workload.member.id, ({ member, open }) => html`
-        <li><a class="person" href="/team/${member.id}">${avatar(member)}<span>${member.name}</span></a>${loadMeter(open, member.capacity)}</li>
+        <li><a class="person" href=${router.href(`/team/${member.id}`)}>${avatar(member)}<span>${member.name}</span></a>${loadMeter(open, member.capacity)}</li>
       `)}
     </ul>
   `;
@@ -77,8 +78,8 @@ export const Dashboard = component(function Dashboard() {
           <h2 id="flow">Work by status</h2>
           <ul class="facts">
             <li><strong>${percent}%</strong> complete</li>
-            <li><a href="/issues" data-late=${overdue > 0} @click=${filterTo({ overdue: true })}><strong>${overdue}</strong> overdue</a></li>
-            <li><a href="/issues" @click=${filterTo({ assigneeId: "none" })}><strong>${unassigned.value}</strong> open and unassigned</a></li>
+            <li><a href=${router.href("/issues")} data-late=${overdue > 0} @click=${filterTo({ overdue: true })}><strong>${overdue}</strong> overdue</a></li>
+            <li><a href=${router.href("/issues")} @click=${filterTo({ assigneeId: "none" })}><strong>${unassigned.value}</strong> open and unassigned</a></li>
           </ul>
         </header>
         ${Stream({ progress: overall.value })}

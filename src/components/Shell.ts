@@ -23,7 +23,7 @@ const Sidebar = component(function Sidebar() {
         <nav aria-label="Main">
           <ul>
             ${each(NAVIGATION, (item) => item.path, (item) => html`
-              <li><a href=${item.path} aria-current=${current(item.path)}>${icon(item.path.slice(1) as IconName)}${item.label}</a></li>
+              <li><a href=${router.href(item.path)} aria-current=${current(item.path)}>${icon(item.path.slice(1) as IconName)}${item.label}</a></li>
             `)}
           </ul>
         </nav>
@@ -31,7 +31,7 @@ const Sidebar = component(function Sidebar() {
           <h2>Projects</h2>
           <ul>
             ${each(workspace.projects, (project) => project.id, (project) => html`
-              <li><a href="/projects/${project.id}" aria-current=${current(`/projects/${project.id}`)}><span class="key">${project.key}</span><span class="clip">${project.name}</span></a></li>
+              <li><a href=${router.href(`/projects/${project.id}`)} aria-current=${current(`/projects/${project.id}`)}><span class="key">${project.key}</span><span class="clip">${project.name}</span></a></li>
             `)}
           </ul>
         </nav>

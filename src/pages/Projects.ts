@@ -4,6 +4,7 @@ import { avatar, icon, person, ring, statusBar } from "../components/marks";
 import { Stream } from "../components/Stream";
 import { formatDay, dayOf } from "../domain/dates";
 import { sortIssues } from "../domain/queries";
+import { router } from "../router";
 import { memberOf, preferences, projectSummaries, ui, workspace } from "../state/app";
 import { empty, missing, pageHead, useTitle } from "./page";
 
@@ -20,7 +21,7 @@ export const Projects = component(function Projects() {
         return html`
           <li class="card">
             <header>
-              <div><span class="key">${project.key}</span><h2><a href="/projects/${project.id}">${project.name}</a></h2></div>
+              <div><span class="key">${project.key}</span><h2><a href=${router.href(`/projects/${project.id}`)}>${project.name}</a></h2></div>
               ${ring(percent)}
             </header>
             <p>${project.description}</p>
@@ -47,7 +48,7 @@ export const ProjectDetail = component<RouteProps<"/projects/:id">>(function Pro
   /** A link to the project before or after this one. */
   const neighbor = (step: -1 | 1) => {
     const project = projectSummaries.value[index.value + step]?.project;
-    return project && html`<a class="button quiet" rel=${step < 0 ? "prev" : "next"} href="/projects/${project.id}">${step < 0 ? icon("left") : null}${project.name}${step > 0 ? icon("right") : null}</a>`;
+    return project && html`<a class="button quiet" rel=${step < 0 ? "prev" : "next"} href=${router.href(`/projects/${project.id}`)}>${step < 0 ? icon("left") : null}${project.name}${step > 0 ? icon("right") : null}</a>`;
   };
 
   return () => when(
@@ -55,7 +56,7 @@ export const ProjectDetail = component<RouteProps<"/projects/:id">>(function Pro
     (summary) => {
       const { project, total } = summary;
       return html`
-        <nav class="neighbors" aria-label="Other projects"><a class="button quiet" href="/projects">All projects</a><span>${neighbor(-1)}${neighbor(1)}</span></nav>
+        <nav class="neighbors" aria-label="Other projects"><a class="button quiet" href=${router.href("/projects")}>All projects</a><span>${neighbor(-1)}${neighbor(1)}</span></nav>
         ${pageHead(project.name, project.description, html`
           <button class="button" @click=${() => ui.open({ kind: "project", id: project.id })}>${icon("edit")}Edit</button>
           <button class="button" @click=${() => ui.open({ kind: "delete-project", id: project.id })}>${icon("trash")}Delete</button>
@@ -71,7 +72,7 @@ export const ProjectDetail = component<RouteProps<"/projects/:id">>(function Pro
           </section>
           <section class="card" aria-labelledby="people">
             <h2 id="people">Team</h2>
-            <ul class="people">${each(project.memberIds, (id) => id, (id) => html`<li><a href="/team/${id}">${person(memberOf(id))}</a></li>`)}</ul>
+            <ul class="people">${each(project.memberIds, (id) => id, (id) => html`<li><a href=${router.href(`/team/${id}`)}>${person(memberOf(id))}</a></li>`)}</ul>
             <p class="meta"><span class="key">${project.key}</span> Started ${formatDay(dayOf(new Date(project.createdAt)))}</p>
           </section>
         </div>
@@ -79,6 +80,6 @@ export const ProjectDetail = component<RouteProps<"/projects/:id">>(function Pro
         ${total ? IssueTable({ issues: issues.value, label: `Issues in ${project.name}`, hideProject: true }) : empty("No issues in this project", "Add the first issue to start tracking its progress.")}
       `;
     },
-    () => missing("Project not found", "It may have been deleted.", html`<a class="button" href="/projects">All projects</a>`),
+    () => missing("Project not found", "It may have been deleted.", html`<a class="button" href=${router.href("/projects")}>All projects</a>`),
   );
 });
